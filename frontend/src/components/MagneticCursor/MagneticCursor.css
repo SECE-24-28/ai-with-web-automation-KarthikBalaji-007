@@ -1,0 +1,42 @@
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 99999;
+  border-radius: 50%;
+  will-change: transform;
+  transition: opacity 0.3s;
+}
+
+.cursor-dot {
+  width: 6px; height: 6px;
+  background: #fff;
+  transform: translate(-50%, -50%);
+  transition: transform 0.05s, width 0.2s, height 0.2s, background 0.2s;
+}
+
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 1.5px solid rgba(139, 92, 246, 0.7);
+  background: transparent;
+  transition: width 0.25s cubic-bezier(0.4,0,0.2,1),
+              height 0.25s cubic-bezier(0.4,0,0.2,1),
+              border-color 0.25s,
+              background 0.25s;
+}
+
+/* Hover state — expand ring, glow */
+.cursor-ring.cursor-hover {
+  width: 56px; height: 56px;
+  border-color: rgba(139, 92, 246, 0.9);
+  background: rgba(139, 92, 246, 0.06);
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.3);
+}
+.cursor-dot.cursor-hover {
+  background: var(--accent-violet);
+}
+
+/* Click state */
+.cursor-dot.pressed { transform: translate(-50%, -50%) scale(0.6); }
+.cursor-ring.pressed { transform: translate(-50%, -50%) scale(0.85) !important; border-color: var(--accent-cyan); }

@@ -1,0 +1,17 @@
+node_modules/
+.env
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+dist/
+build/
+.agents/
+.augment/
+.claude/
+.continue/
+.cursor/
+.junie/
+.qwen/
+.vibe/
+.windsurf/

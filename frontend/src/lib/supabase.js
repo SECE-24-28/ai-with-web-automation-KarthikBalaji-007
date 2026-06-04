@@ -1,0 +1,20 @@
+import { createClient } from '@supabase/supabase-js'
+
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
+
+if (!supabaseUrl || !supabaseAnonKey) {
+  console.warn('⚠️  Supabase environment variables not set. Auth will not work.')
+}
+
+export const supabase = createClient(
+  supabaseUrl || 'https://placeholder.supabase.co',
+  supabaseAnonKey || 'placeholder',
+  {
+    auth: {
+      flowType: 'pkce',          // Use PKCE flow (required for SPA with new Supabase)
+      detectSessionInUrl: true,  // Auto-detect and exchange the ?code= from OAuth redirect
+    },
+  }
+)
+
